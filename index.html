@@ -2,6 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>До Нового 2027 года</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{min-height:100vh;min-height:100dvh;background:#0b1a33;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -93,5 +94,12 @@ const mq=matchMedia('(orientation:portrait)'),tm=document.querySelector('.timer'
 const tt=document.querySelector('h1.title');
 const place=()=>{if(mq.matches){card.before(tt);card.after(tm)}else{card.append(tt,tm)}};
 mq.addEventListener('change',place);place();
+</script>
+<script>
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){
+  tg.ready();tg.expand();
+  if(tg.isVersionAtLeast('6.1')){tg.setHeaderColor('#0b1a33');tg.setBackgroundColor('#0b1a33')}
+}
 </script>
 </body></html>
